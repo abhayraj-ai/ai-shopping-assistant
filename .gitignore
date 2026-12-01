@@ -58,3 +58,8 @@ pip-delete-this-directory.txt
 coverage.xml
 *.cover
 .hypothesis/ 
+
+# Added by repository standards
+*.pyc
+node_modules/
+.venv/

@@ -1,5 +1,7 @@
 # Shopping Assistant
 
+[![CI](https://github.com/abhayraj-ai/ai-shopping-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/abhayraj-ai/ai-shopping-assistant/actions/workflows/ci.yml) [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 An AI-powered shopping recommendation system that leverages GPT-4o-mini and LangGraph to provide personalized product suggestions through distinct shopper personas. The system combines LLM-based product ideation with real-time web search integration for comprehensive shopping assistance.
 
 ## Technical Stack
@@ -52,6 +54,23 @@ An AI-powered shopping recommendation system that leverages GPT-4o-mini and Lang
   - Product view analytics
   - Wishlist functionality
   - Cross-product comparisons
+
+## Architecture
+
+```mermaid
+flowchart LR
+    U[User] --> F[Flask web app]
+    F --> P{Shopper persona}
+    P --> E[Enthusiast]
+    P --> ES[Essentialist]
+    P --> FR[Frugalist]
+    E & ES & FR --> I[LLM product ideation]
+    I --> Q[Search query builder]
+    Q --> W[(Web search)]
+    W --> RK[Persona-specific ranking]
+    RK --> H[HTML results]
+    H --> F
+```
 
 ## Prerequisites
 
@@ -167,4 +186,8 @@ The application uses Pydantic models for data validation:
 
 ## License
 
-This project is licensed under the MIT License - see the LICENSE file for details. 
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## Security
+
+Please report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
